@@ -1,0 +1,38 @@
+{
+  "name": "rollcall",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chrome extension that reads the phone numbers of WhatsApp group members from web.whatsapp.com and exports them as CSV or Excel. Runs fully locally.",
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && vite build && vite build --config vite.content.config.ts",
+    "dev": "vite build --watch",
+    "dev:popup": "vite --port 5173 --strictPort",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "package": "npm test && npm run build && node scripts/package.mjs",
+    "store-images": "node scripts/make-store-images.mjs",
+    "icons": "node scripts/make-icons.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "libphonenumber-js": "^1.13.18",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/chrome": "^0.3.10",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "fflate": "^0.8.4",
+    "jsdom": "^31.0.1",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}
