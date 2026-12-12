@@ -37,9 +37,9 @@ h1{margin:0;font-weight:650;letter-spacing:-.035em;line-height:1.04;text-wrap:ba
 
 // y: how far down the popup to scroll; the window is 360x560 at 1.25 scale.
 const shots = [
-  { name: 'screenshot-1', title: 'Turn a group into a spreadsheet', body: 'Export to CSV or Excel, with duplicates removed and every number in international format.', query: '?s=done', y: 99999 },
-  { name: 'screenshot-2', title: 'Click Extract and watch it count', body: 'Rollcall scrolls the member list for you. Stop whenever you like and keep what you have.', query: '?s=running', y: 0 },
-  { name: 'screenshot-3', title: 'Match your saved contacts', body: 'Import your contacts to fill in missing numbers. You confirm anything uncertain.', query: '?s=done&c=1', y: 'Needs review' },
+  { name: 'screenshot-1', title: 'Turn a group into a spreadsheet', body: 'Export to CSV or Excel, with duplicates removed and every number in international format.', query: '?s=done&theme=light', y: 'Export' },
+  { name: 'screenshot-2', title: 'Click Extract and watch it count', body: 'Rollcall scrolls the member list for you. Stop whenever you like and keep what you have.', query: '?s=running&theme=light', y: 0 },
+  { name: 'screenshot-3', title: 'Match your saved contacts', body: 'Import your contacts to fill in missing numbers. You confirm anything uncertain.', query: '?s=done&c=1&theme=light', y: 'Needs review' },
 ];
 
 const run = promisify(execFile); // async, so the Vite server in this process can respond
@@ -65,7 +65,7 @@ iframe{border:0;width:360px;height:560px;transform:scale(1.25);transform-origin:
 <div class="win"><iframe src="${base}${s.query}"></iframe></div>
 <script>const y=${JSON.stringify(s.y)},f=document.querySelector('iframe');
 setInterval(()=>{try{const d=f.contentDocument;d.documentElement.style.scrollbarWidth='none';
-const t=typeof y==='number'?y:[...d.querySelectorAll('section')].find(e=>e.innerText.startsWith(y)).offsetTop-12;f.contentWindow.scrollTo(0,t)}catch{}},100)</script>`, s.name, 1280, 800);
+const t=typeof y==='number'?y:[...d.querySelectorAll('[data-slot=card-title]')].find(e=>e.innerText.trim().endsWith(y)).closest('[data-slot=card]').getBoundingClientRect().top+f.contentWindow.scrollY-118;f.contentWindow.scrollTo(0,t)}catch{}},100)</script>`, s.name, 1280, 800);
   }
   await shoot(`<!doctype html><meta charset="utf-8"><style>${css}
 body{width:440px;height:280px;background:#075e54;color:#fff}

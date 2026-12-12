@@ -1,47 +1,140 @@
 @import 'tailwindcss';
+@import 'tw-animate-css';
 
-/* WhatsApp brand + WhatsApp Web UI palette */
-@theme {
+/* Vite's root is src/popup; scan all of src so shadcn components' classes are generated. */
+@source '../';
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * shadcn/ui tokens, mapped to the WhatsApp palette.
+ * Brand: #25D366 green · #128C7E teal · #075E54 dark teal · #008069 action.
+ */
+:root {
+  --radius: 0.75rem;
+  --background: #f3f5f4;
+  --foreground: #111b21;
+  --card: #ffffff;
+  --card-foreground: #111b21;
+  --popover: #ffffff;
+  --popover-foreground: #111b21;
+  --primary: #008069;
+  --primary-foreground: #ffffff;
+  --secondary: #eef2f1;
+  --secondary-foreground: #0b3d36;
+  --muted: #f0f2f5;
+  --muted-foreground: #5f6f78;
+  --accent: #e7f8ef;
+  --accent-foreground: #075e54;
+  --destructive: #e11d48;
+  --border: #e3e8e6;
+  --input: #dfe5e3;
+  --ring: #25d366;
+  --brand: #25d366;
+  --brand-dark: #075e54;
+  --bubble: #d9fdd3;
+  --success: #0e9f6e;
+}
+
+.dark {
+  --background: #0b141a;
+  --foreground: #e9edef;
+  --card: #111b21;
+  --card-foreground: #e9edef;
+  --popover: #1b262d;
+  --popover-foreground: #e9edef;
+  --primary: #21c063;
+  --primary-foreground: #04170d;
+  --secondary: #1d2a31;
+  --secondary-foreground: #d4e0dd;
+  --muted: #1b262d;
+  --muted-foreground: #8696a0;
+  --accent: #103529;
+  --accent-foreground: #7ee2a8;
+  --destructive: #fb7185;
+  --border: #233138;
+  --input: #2a3942;
+  --ring: #25d366;
+  --brand: #25d366;
+  --brand-dark: #103529;
+  --bubble: #144d37;
+  --success: #34d399;
+}
+
+@theme inline {
   --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, monospace;
-
-  --color-wa-green: #25d366;     /* brand green */
-  --color-wa-teal: #128c7e;      /* brand teal */
-  --color-wa-dark: #075e54;      /* brand dark teal */
-  --color-wa-blue: #34b7f1;      /* brand blue (ticks) */
-  --color-wa-bubble: #d9fdd3;    /* outgoing bubble */
-  --color-wa-action: #008069;    /* WhatsApp Web primary action */
-  --color-wa-action-hover: #017561;
-  --color-wa-bg: #f0f2f5;        /* panel background */
-  --color-wa-ink: #111b21;       /* primary text */
-  --color-wa-muted: #667781;     /* secondary text */
-  --color-wa-line: #e9edef;      /* dividers */
-  --color-wa-danger: #ea0038;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand: var(--brand);
+  --color-brand-dark: var(--brand-dark);
+  --color-bubble: var(--bubble);
+  --color-success: var(--success);
 }
 
-html,
-body {
-  margin: 0;
-  width: 360px;
-  background: var(--color-wa-bg);
-  color: var(--color-wa-ink);
-  font-family: var(--font-sans);
-  font-size: 13px;
-  -webkit-font-smoothing: antialiased;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body {
+    margin: 0;
+    width: 360px;
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-thumb {
+    border-radius: 3px;
+    background: color-mix(in oklab, var(--muted-foreground) 35%, transparent);
+  }
 }
 
-:focus-visible {
-  outline: 2px solid var(--color-wa-action);
-  outline-offset: 2px;
+@keyframes rc-stripes {
+  to {
+    background-position: 24px 0;
+  }
 }
-
-.scroll-thin::-webkit-scrollbar { width: 6px; }
-.scroll-thin::-webkit-scrollbar-thumb { background: #c5ccd0; border-radius: 3px; }
-
-@keyframes wax-stripes { to { background-position: 24px 0; } }
-.progress-running {
-  background-image: linear-gradient(45deg, rgb(255 255 255 / .25) 25%, transparent 25%, transparent 50%, rgb(255 255 255 / .25) 50%, rgb(255 255 255 / .25) 75%, transparent 75%);
+.progress-stripes {
+  background-image: linear-gradient(
+    45deg,
+    rgb(255 255 255 / 0.22) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgb(255 255 255 / 0.22) 50%,
+    rgb(255 255 255 / 0.22) 75%,
+    transparent 75%
+  );
   background-size: 24px 24px;
-  animation: wax-stripes 0.8s linear infinite;
+  animation: rc-stripes 0.8s linear infinite;
 }
-@media (prefers-reduced-motion: reduce) { .progress-running { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .progress-stripes {
+    animation: none;
+  }
+}

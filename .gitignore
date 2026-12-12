@@ -3,3 +3,5 @@ dist/
 release/
 .claude/
 .env*
+public/flags/
+.design/

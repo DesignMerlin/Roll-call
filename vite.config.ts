@@ -6,6 +6,7 @@ import { resolve } from 'node:path';
 // Popup build. `public/` (manifest + icons) is copied into dist/ as-is.
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  resolve: { alias: { '@': resolve(import.meta.dirname, 'src') } },
   root: resolve(import.meta.dirname, 'src/popup'),
   publicDir: resolve(import.meta.dirname, 'public'),
   base: './',

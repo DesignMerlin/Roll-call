@@ -1,9 +1,11 @@
 // Renders public/icons/icon.svg to the PNG sizes Chrome needs.
 import sharp from 'sharp';
 import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
 
-const svg = await readFile(new URL('../public/icons/icon.svg', import.meta.url));
+const dir = join(import.meta.dirname, '../public/icons');
+const svg = await readFile(join(dir, 'icon.svg'));
 for (const size of [16, 32, 48, 128]) {
-  await sharp(svg, { density: 384 }).resize(size, size).png().toFile(new URL(`../public/icons/icon-${size}.png`, import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1'));
+  await sharp(svg, { density: 384 }).resize(size, size).png().toFile(join(dir, `icon-${size}.png`));
 }
 console.log('icons written');
