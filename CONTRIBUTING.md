@@ -32,7 +32,7 @@ numbers.
 
 ## Set up the project
 
-You need Git, Chrome, and Node 20.19 or later (on Node 22, use 22.12 or later).
+You need Git, Chrome, and Node 22.22.2 or later (on Node 24, use 24.15 or later).
 
 1. Fork the repository on GitHub, then clone your fork:
 
@@ -137,6 +137,9 @@ Push your branch to your fork and open a pull request against `main`. In the des
 - how you tested it
 - before and after screenshots for interface changes
 - a link to the related issue, if there is one
+
+GitHub runs the tests and the build on every pull request. Please get them passing before you ask for a review. The check also
+fails if the extension's permissions change, so a newly agreed permission has to be added to `scripts/check-package.mjs`.
 
 If your change affects what data Rollcall reads, stores or exports, say so clearly, because the privacy policy may
 need updating too.

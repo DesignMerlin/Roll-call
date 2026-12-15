@@ -1,5 +1,7 @@
 # Rollcall
 
+[![CI](https://github.com/DesignMerlin/Roll-call/actions/workflows/ci.yml/badge.svg)](https://github.com/DesignMerlin/Roll-call/actions/workflows/ci.yml)
+
 A Chrome extension (Manifest V3) that collects the phone numbers of a WhatsApp group's members from
 [web.whatsapp.com](https://web.whatsapp.com) and exports them as CSV or Excel.
 
@@ -15,7 +17,7 @@ A Chrome extension (Manifest V3) that collects the phone numbers of a WhatsApp g
 
 ## Install
 
-Requires Node 20+.
+Requires Node 22.22.2 or later (on Node 24, 24.15 or later).
 
 ```bash
 npm install
@@ -116,6 +118,23 @@ npm run build     # type-check, build popup, build content script → dist/
 npm run icons     # re-render PNG icons from public/icons/icon.svg
 npm run package   # test, build and zip for the Chrome Web Store → release/
 ```
+
+GitHub Actions runs the tests and the build on every push to `main` and every pull request, and keeps the packaged
+zip for 14 days.
+
+### Publish a version
+
+1. Set the same new version in `package.json` and `public/manifest.json`, run `npm install`, and commit to `main`.
+2. Tag that commit and push the tag:
+
+   ```bash
+   git tag v1.0.1
+   git push origin v1.0.1
+   ```
+
+The release workflow repeats the checks, stops if the tag and version differ, and publishes a
+[GitHub release](https://github.com/DesignMerlin/Roll-call/releases) with the zip attached. Upload that zip to the
+Chrome Web Store yourself.
 
 ```
 src/
