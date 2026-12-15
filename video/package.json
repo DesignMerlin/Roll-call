@@ -1,0 +1,17 @@
+{
+  "name": "rollcall-launch-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "shots": "node capture-ui.mjs",
+    "preview": "node render.mjs --preview",
+    "render": "node render.mjs && npm run mux",
+    "render:vertical": "node render.mjs --vertical && npm run mux",
+    "music": "node music.mjs",
+    "mux": "node music.mjs && node mux.mjs"
+  },
+  "devDependencies": {
+    "ffmpeg-static": "^5.3.0",
+    "puppeteer-core": "^26.1.0"
+  }
+}
