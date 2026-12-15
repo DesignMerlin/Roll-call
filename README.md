@@ -108,6 +108,8 @@ To update:
 
 ## Development
 
+Want to help? Read [CONTRIBUTING.md](CONTRIBUTING.md) first.
+
 ```bash
 npm test          # Vitest: normalisation, collector, contacts, exporters, selectors
 npm run build     # type-check, build popup, build content script → dist/
