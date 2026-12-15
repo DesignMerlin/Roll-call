@@ -124,17 +124,19 @@ zip for 14 days.
 
 ### Publish a version
 
-1. Set the same new version in `package.json` and `public/manifest.json`, run `npm install`, and commit to `main`.
-2. Tag that commit and push the tag:
+1. Set the same new version in `package.json` and `public/manifest.json`, and run `npm install`.
+2. Describe what changed under a new `## 1.0.1` heading in [CHANGELOG.md](CHANGELOG.md). This becomes the release notes.
+3. Commit to `main`.
+4. Tag that commit and push the tag:
 
    ```bash
    git tag v1.0.1
    git push origin v1.0.1
    ```
 
-The release workflow repeats the checks, stops if the tag and version differ, and publishes a
+The release workflow repeats the checks, stops if the tag and version differ or the notes are missing, and publishes a
 [GitHub release](https://github.com/DesignMerlin/Roll-call/releases) with the zip attached. Upload that zip to the
-Chrome Web Store yourself.
+Chrome Web Store yourself. To correct the notes later, edit `CHANGELOG.md` on `main` and the release page updates itself.
 
 ```
 src/
