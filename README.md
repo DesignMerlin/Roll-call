@@ -143,3 +143,7 @@ only accepts classic scripts.
 
 The icon is original artwork in WhatsApp's brand colours. It is not WhatsApp's logo, so the extension
 doesn't look like an official WhatsApp product. This project is not affiliated with WhatsApp or Meta.
+
+## License
+
+[MIT](LICENSE)

@@ -142,3 +142,8 @@ If your change affects what data Rollcall reads, stores or exports, say so clear
 need updating too.
 
 Please be respectful and assume good intent in issues and reviews.
+
+## License
+
+Rollcall is released under the [MIT License](LICENSE). By contributing, you agree that your contributions are
+licensed under it too.
