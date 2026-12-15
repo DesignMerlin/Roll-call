@@ -2,6 +2,12 @@
 
 Each version's section becomes the notes on its [GitHub release](https://github.com/DesignMerlin/Roll-call/releases). Keep each paragraph and bullet on one line, because release pages turn line breaks into new lines.
 
+## 1.0.1
+
+- **Fixed:** the icon in warning and error messages covered the first letters of the text, for example in "Fewer members than expected". The icon now sits beside the text.
+
+To update a copy you installed from this page, download `rollcall-1.0.1.zip` below, replace the files in your Rollcall folder with the new ones, then click the reload icon on Rollcall's card in `chrome://extensions`.
+
 ## 1.0.0
 
 The first release of Rollcall, a Chrome extension that exports the phone numbers shown in a WhatsApp Web group to CSV or Excel.

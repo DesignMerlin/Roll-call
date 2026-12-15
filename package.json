@@ -1,6 +1,6 @@
 {
   "name": "rollcall",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "license": "MIT",
   "description": "Chrome extension that reads the phone numbers of WhatsApp group members from web.whatsapp.com and exports them as CSV or Excel. Runs fully locally.",

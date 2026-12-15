@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Rollcall: Group Contacts to CSV & Excel",
   "short_name": "Rollcall",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Export the phone numbers shown in a WhatsApp Web group to CSV or Excel. Runs only in your browser.",
   "action": {
     "default_popup": "index.html",
